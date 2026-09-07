@@ -39,7 +39,6 @@ lyrics text is sent anywhere.
 |---|---|---|
 | `w2v_ctc_ko.onnx` | 360.4 MB | Korean forced alignment (wav2vec2 jamo CTC) |
 | `w2v_ctc_en.onnx` | 360.3 MB | English forced alignment (wav2vec2 CTC) |
-| `uvr_mdx_voc_ft.onnx` | 63.6 MB | Vocal separation (UVR-MDX-NET-Voc_FT) |
 
 The app aligns lyrics **you already have** against **your own audio file**. It
 does not search for, retrieve, or distribute lyrics.
@@ -82,17 +81,6 @@ above, not to the mirror.
 > and Sanjeev Khudanpur, released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 > Source: [OpenSLR SLR12](https://www.openslr.org/12/)
 
-### Vocal separation — MIT
-
-`uvr_mdx_voc_ft.onnx` is the UVR-MDX-NET-Voc_FT model from Ultimate Vocal
-Remover, licensed under MIT.
-
-| | Source |
-|---|---|
-| Weights | [TRvlvr/model_repo — `all_public_uvr_models`](https://github.com/TRvlvr/model_repo/releases/tag/all_public_uvr_models) |
-| Project | [Anjok07/ultimatevocalremovergui](https://github.com/Anjok07/ultimatevocalremovergui) |
-| Architecture | [kuielab/mdx-net](https://github.com/kuielab/mdx-net) |
-
 ### The app — proprietary
 
 The Musicat APK is proprietary software. All rights reserved. It is published
@@ -106,9 +94,6 @@ engineering.
   [OpenSLR SLR12](https://www.openslr.org/12/)
 - Unsupervised cross-lingual representation learning for speech recognition
   (XLSR) — [arXiv:2006.13979](https://arxiv.org/abs/2006.13979)
-- KUIELab-MDX-Net — [arXiv:2111.12203](https://arxiv.org/abs/2111.12203)
-- [nomadkaraoke/python-audio-separator](https://github.com/nomadkaraoke/python-audio-separator)
-  (MIT) — reference implementation of the demix algorithm
 
 ## Issues
 
