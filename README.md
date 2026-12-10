@@ -31,27 +31,44 @@ released on separate tracks, so their versions can differ.
 
 ## On-device lyrics-alignment models
 
-Released under the [`lrc-models-v1`](../../releases/tag/lrc-models-v1) tag and
+Released under the [`lrc-models-v3`](../../releases/tag/lrc-models-v3) tag and
 fetched by the app at runtime. All inference runs on the device; no audio or
 lyrics text is sent anywhere.
 
 | File | Size | Purpose |
 |---|---|---|
-| `w2v_ctc_ko.onnx` | 360.4 MB | Korean forced alignment (wav2vec2 jamo CTC) |
-| `w2v_ctc_en.onnx` | 360.3 MB | English forced alignment (wav2vec2 CTC) |
+| `w2v_ctc_mix_v3.onnx` | 360.5 MB | Korean + English forced alignment (wav2vec2 CTC, jamo + letters), fine-tuned for singing voice |
+
+Earlier app versions fetch the models under the
+[`lrc-models-v1`](../../releases/tag/lrc-models-v1) and
+[`lrc-models-v2`](../../releases/tag/lrc-models-v2) tags (one Korean and one
+English model each), which stay available for them.
 
 The app aligns lyrics **you already have** against **your own audio file**. It
 does not search for, retrieve, or distribute lyrics.
 
 ## Licensing and attribution
 
-The two kinds of artifact here are licensed differently. Read this section
-before redistributing anything.
+The artifacts here are licensed differently. Read this section before
+redistributing anything.
 
-### Forced-alignment models — Apache-2.0
+### Forced-alignment model, v3 and later — Musicat app only
 
-`w2v_ctc_ko.onnx` and `w2v_ctc_en.onnx` are ONNX conversions of wav2vec2 CTC
-models, licensed under Apache-2.0.
+The fine-tuned weights in `w2v_ctc_mix_v3.onnx` and in later model releases are
+© GTCSoft, all rights reserved. They are published here solely so that the
+Musicat app can download them. Use in any other product or service,
+redistribution, and modification are not permitted.
+
+Attribution: derived from
+[facebook/wav2vec2-base](https://huggingface.co/facebook/wav2vec2-base)
+(Apache-2.0) and modified by fine-tuning. Speech training data: Zeroth-Korean
+and LibriSpeech (CC BY 4.0), credited below.
+
+### Forced-alignment models, v1 and v2 — Apache-2.0
+
+The v1 and v2 models (`w2v_ctc_ko.onnx`, `w2v_ctc_en.onnx` and their `_v2`
+successors) are ONNX conversions of wav2vec2 CTC models, licensed under
+Apache-2.0.
 
 | | Source | Training data |
 |---|---|---|
